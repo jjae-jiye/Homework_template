@@ -10,7 +10,7 @@
 @font-face{font-family:Pixel;src:url(fonts/Croxxie-PixelBd.woff2) format("woff2");font-weight:700}
 :root{--sky:#5a82c2;--sky2:#7a9fd2;--grass:#5e8857;--grass2:#3f6a45;--cream:#f5efe2;--ink:#22392a;--dusk:#e98a6a;--peach:#f3b985;--night:#1c2550;--star:#ffe28a;--white:#fffdf8}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#d9d3c5}
+html{background:#d9d3c5;overflow-x:hidden}body{overflow-x:hidden}
 body{font-family:Pretendard,"Noto Sans CJK KR","Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
 #doc{width:1920px;margin:0 auto;transform-origin:top left}
 .board{position:relative;width:1920px;min-height:1080px;padding:120px 150px;background:var(--white);overflow:hidden}
@@ -390,7 +390,7 @@ video.demo,iframe.demo{width:1200px;aspect-ratio:16/9;border:0;border-radius:26p
 document.querySelectorAll('#top .idx a').forEach(a=>a.onclick=()=>{ const el=document.getElementById(a.dataset.go); scrollTo({top:el.getBoundingClientRect().top+scrollY-48,behavior:'smooth'}); });
 addEventListener('scroll',()=>{ let cur=null; document.querySelectorAll('#top .idx a').forEach(a=>{ const el=document.getElementById(a.dataset.go); if(el.getBoundingClientRect().top<innerHeight*.4) cur=a; a.classList.remove('on'); }); if(cur) cur.classList.add('on'); });
 // 실사용 영상
-const YOUTUBE = "";   // 예: "https://youtu.be/XXXXXXXXXXX"
+const YOUTUBE = "https://youtu.be/YUdqMXnk-Pw";   // 예: "https://youtu.be/XXXXXXXXXXX"
 (function(){
   const v=document.getElementById('demo'), yt=document.getElementById('yt'), no=document.getElementById('novideo');
   const id=(YOUTUBE.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];
