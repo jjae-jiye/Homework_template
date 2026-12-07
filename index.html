@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eeeae0">
-<title>JIYE YU — Interactive Design (2)</title>
+<title>JIYE RYU — Interactive Design (2)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#eeeae0;--ink:#191917;--muted:#7a776d;--rule:rgba(25,25,23,.18);--accent:#5a82c2;--g:20px}
@@ -26,8 +26,8 @@ img{display:block;max-width:100%}
 
 /* 히어로 */
 .hero{height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden;position:relative}
-.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;padding:6px;min-height:0}
-.mosaic div{background-size:cover;background-position:center;border-radius:6px;filter:saturate(.9);transition:filter .4s,transform .4s}
+.mosaic{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:6px;padding:6px;min-height:0}
+.mosaic div{cursor:pointer;background-size:cover;background-position:center;border-radius:6px;filter:saturate(.9);transition:filter .4s,transform .4s}
 .mosaic div:hover{filter:saturate(1.15);transform:scale(.985)}
 .hero-id{padding:22px var(--g) 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid var(--rule)}
 .wordmark{font-size:clamp(64px,15vw,230px);font-weight:800;letter-spacing:-.065em;line-height:.8;margin-left:-.04em}
@@ -98,7 +98,7 @@ footer a:hover{text-decoration:underline}
 <body id="top">
 
 <header class="site-header">
-  <a class="logo" href="#top">JIYE YU</a>
+  <a class="logo" href="#top">JIYE RYU</a>
   <nav>
     <a href="#work">WORK <span id="work-count"></span></a>
     <a href="#about">ABOUT ↘</a>
@@ -108,7 +108,7 @@ footer a:hover{text-decoration:underline}
 <section class="hero">
   <div class="mosaic" id="mosaic"></div>
   <div class="hero-id">
-    <h1 class="wordmark">JIYE YU</h1>
+    <h1 class="wordmark">JIYE RYU</h1>
     <p class="hero-meta"><b>Interactive Design (2)</b>Archive — 2026<br>Hongik University</p>
   </div>
 </section>
@@ -126,7 +126,7 @@ footer a:hover{text-decoration:underline}
 <section class="about" id="about">
   <div><h2 class="small-heading" style="margin:0">ABOUT</h2></div>
   <div>
-    <h2>유지예<br>JIYE YU</h2>
+    <h2>유지예<br>JIYE RYU</h2>
     <p class="bio"><span>Based in Seoul, KR</span><span>Hongik University</span><span>Interactive Design (2), 2026</span></p>
     <h3>[ Links ]</h3>
     <div class="links">
@@ -159,16 +159,12 @@ const PROJECTS = [
   { folder:'midterm', title:'손자국', cat:'Midterm', desc:'터치 인터랙션으로 남기는 메모장 웹앱.' },
   { folder:'5w', title:'Bubblegum', cat:'Week 5', desc:'Bubblegum — Delete, Delete, Delete.' },
   { folder:'4w', title:'Dynamic Balance', cat:'Week 4', desc:'물리 엔진으로 움직이는 균형 실험.' },
-  { folder:'Homework3', title:'Homework 3', cat:'p5.js', desc:'p5.js 인터랙션 연습.' },
-  { folder:'Homework2', title:'Homework 2', cat:'p5.js', desc:'p5.js 인터랙션 연습.' },
-  { folder:'Homework1', title:'Homework 1', cat:'p5.js', desc:'p5.js 인터랙션 연습.' },
 ];
 /* ================================================================= */
 
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0'), N=PROJECTS.length;
 $('#work-count').textContent=`(${pad(N)})`; $('#range').textContent=`01—${pad(N)}`;
-$('#mosaic').innerHTML=PROJECTS.concat(PROJECTS[0].doc?[{folder:PROJECTS[0].doc}]:[]).slice(0,8)
-  .map(p=>`<div style="background-image:url('covers/${p.folder}.jpg')"></div>`).join('');
+$('#mosaic').innerHTML=PROJECTS.map((p,i)=>`<div data-open="${i}" title="${p.title}" style="background-image:url('covers/${p.folder}.jpg')"></div>`).join('')+(PROJECTS[0].doc?`<div data-doc="0" title="Documentation" style="background-image:url('covers/${PROJECTS[0].doc}.jpg')"></div>`:'');
 $('#index').innerHTML=PROJECTS.map((p,i)=>`<a href="#p-${p.folder}"><span>${pad(i+1)}</span>${p.title}</a>`).join('');
 $('#cards').innerHTML=PROJECTS.map((p,i)=>`
   <article class="card reveal ${p.wide?'wide':''}" id="p-${p.folder}">
