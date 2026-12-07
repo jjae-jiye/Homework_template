@@ -33,6 +33,7 @@ svg.ic{display:block}
 @media print{#top{display:none}}
 .btnlink{display:inline-block;margin-top:40px;font-family:Pixel;font-size:26px;color:var(--ink);background:var(--star);border-radius:999px;padding:14px 34px;text-decoration:none}
 video.demo,iframe.demo{width:1200px;aspect-ratio:16/9;border:0;border-radius:26px;background:#000;display:none}
+#top .idx{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;margin:0 20px;scrollbar-width:none}#top .idx a{cursor:pointer;opacity:.7}#top .idx a:hover,#top .idx a.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
 /* cover */
 .cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .cover .t{font-family:Stitch;font-size:250px;line-height:1;letter-spacing:-.02em;color:#fff;text-shadow:0 10px 0 rgba(34,57,42,.25)}
@@ -109,7 +110,7 @@ video.demo,iframe.demo{width:1200px;aspect-ratio:16/9;border:0;border-radius:26p
 
 <nav id="top">
   <a href="../" target="_top">← 과제 모음</a>
-  <span>양 지키기 · Final Project Document</span>
+  <span class="idx"><a data-go="b02">개요</a><a data-go="b03">배경</a><a data-go="b04">맥락</a><a data-go="b05">컨셉</a><a data-go="b06">영상</a><a data-go="b07">사용 흐름</a><a data-go="b08">인터랙션</a><a data-go="b09">화면</a><a data-go="b14">비주얼</a><a data-go="b15">피드백</a><a data-go="b17">기술</a></span>
   <a href="../yang/" target="_blank" class="go">웹앱 열기 ↗</a>
 </nav>
 <main id="doc">
@@ -385,6 +386,9 @@ video.demo,iframe.demo{width:1200px;aspect-ratio:16/9;border:0;border-radius:26p
 
 </main>
 <script>
+// 위 목차: 누르면 그 보드로, 스크롤하면 지금 위치 표시
+document.querySelectorAll('#top .idx a').forEach(a=>a.onclick=()=>{ const el=document.getElementById(a.dataset.go); scrollTo({top:el.getBoundingClientRect().top+scrollY-48,behavior:'smooth'}); });
+addEventListener('scroll',()=>{ let cur=null; document.querySelectorAll('#top .idx a').forEach(a=>{ const el=document.getElementById(a.dataset.go); if(el.getBoundingClientRect().top<innerHeight*.4) cur=a; a.classList.remove('on'); }); if(cur) cur.classList.add('on'); });
 // 실사용 영상
 const YOUTUBE = "";   // 예: "https://youtu.be/XXXXXXXXXXX"
 (function(){
