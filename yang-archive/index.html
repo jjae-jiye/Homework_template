@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>양 지키기 — Final Project Document</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+@font-face{font-family:Stitch;src:url(fonts/Croxxie-StitchBd.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Pixel;src:url(fonts/Croxxie-PixelBd.woff2) format("woff2");font-weight:700}
+:root{--sky:#5a82c2;--sky2:#7a9fd2;--grass:#5e8857;--grass2:#3f6a45;--cream:#f5efe2;--ink:#22392a;--dusk:#e98a6a;--peach:#f3b985;--night:#1c2550;--star:#ffe28a;--white:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d9d3c5}
+body{font-family:Pretendard,"Noto Sans CJK KR","Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+#doc{width:1920px;margin:0 auto;transform-origin:top left}
+.board{position:relative;width:1920px;min-height:1080px;padding:120px 150px;background:var(--white);overflow:hidden}
+.board.cream{background:var(--cream)}.board.sky{background:var(--sky);color:#fff}.board.grass{background:var(--grass);color:#fff}
+.board.dusk{background:linear-gradient(180deg,#cf6f5c,#f3b985);color:#fff}.board.night{background:var(--night);color:#fff}
+.tag{display:inline-block;font-family:Pixel,monospace;font-size:22px;letter-spacing:.04em;border:2.5px solid currentColor;border-radius:999px;padding:6px 20px 5px;margin-bottom:34px}
+h2{font-size:76px;line-height:1.22;font-weight:800;letter-spacing:-.03em;margin-bottom:34px}
+.lead{font-size:30px;line-height:1.65;font-weight:500;max-width:1080px;opacity:.92}
+.small{font-size:24px;line-height:1.6;opacity:.85}
+.pill{display:inline-block;font-weight:700;font-size:24px;border-radius:999px;padding:6px 20px;background:var(--ink);color:#fff}
+.pill.y{background:var(--star);color:var(--ink)}.pill.g{background:var(--grass);color:#fff}.pill.s{background:var(--sky);color:#fff}.pill.d{background:var(--dusk);color:#fff}.pill.w{background:#fff;color:var(--ink)}
+.row{display:flex;gap:48px;align-items:flex-start}
+.shot{border-radius:22px;box-shadow:0 18px 50px rgba(20,35,25,.22);display:block;width:100%}
+.cap{font-family:Pixel,monospace;font-size:22px;margin-top:16px;opacity:.85}
+svg.ic{display:block}
+.st{stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+/* 상단 메뉴 */
+#top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:rgba(34,57,42,.88);color:#fff;font-family:Pixel,monospace;font-size:15px;backdrop-filter:blur(6px)}
+#top a{color:#fff;text-decoration:none}#top a.go{border:2px solid #fff;border-radius:999px;padding:4px 14px}#top a:hover{opacity:.75}
+@media print{#top{display:none}}
+.btnlink{display:inline-block;margin-top:40px;font-family:Pixel;font-size:26px;color:var(--ink);background:var(--star);border-radius:999px;padding:14px 34px;text-decoration:none}
+video.demo,iframe.demo{width:1200px;aspect-ratio:16/9;border:0;border-radius:26px;background:#000;display:none}
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cover .t{font-family:Stitch;font-size:250px;line-height:1;letter-spacing:-.02em;color:#fff;text-shadow:0 10px 0 rgba(34,57,42,.25)}
+.cover .s{font-family:Pixel;font-size:34px;color:#fff;margin-bottom:34px}
+.cover .who{font-family:Pixel;font-size:30px;color:#fff;margin-top:40px}
+.cloud{position:absolute;background:#e6e0d6;border-radius:999px}
+.field{position:absolute;left:0;right:0;bottom:0;height:300px;background:var(--grass)}
+.flock{position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;gap:70px}
+/* meta */
+.meta{display:grid;grid-template-columns:1fr;gap:26px;min-width:420px}
+.meta b{display:block;font-family:Pixel;font-size:20px;letter-spacing:.06em;opacity:.6;margin-bottom:6px}
+.meta span{font-size:27px;font-weight:700;line-height:1.4}
+/* 3 cols */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:70px;text-align:center}
+.cols3 .big{font-size:38px;font-weight:800;line-height:1.35;margin-top:22px}
+/* ring */
+.ring{position:relative;width:820px;height:640px}
+.ring .p{position:absolute;width:200px;text-align:center;font-weight:800;font-size:30px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:80px}
+.flow .c{text-align:center}
+.flow .n{font-family:Pixel;font-size:22px;opacity:.75;margin-top:22px}
+.flow .h{font-size:40px;font-weight:800;margin:6px 0 10px}
+.flow .d{font-size:23px;line-height:1.55;opacity:.9}
+/* table of body input */
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px}
+.inp{background:#fff;border-radius:26px;padding:36px 34px;color:var(--ink);min-height:330px}
+.inp .h{font-size:38px;font-weight:800;margin:20px 0 6px}
+.inp .how{font-family:Pixel;font-size:20px;opacity:.6;margin-bottom:16px;line-height:1.5}
+.inp .d{font-size:23px;line-height:1.55}
+/* feedback tree */
+.tree{display:grid;grid-template-columns:430px 1fr;row-gap:30px;column-gap:110px;margin-top:40px;align-items:center}
+.tree .q{border:3px solid var(--ink);border-radius:999px;padding:16px 30px;font-size:26px;font-weight:700;text-align:center;position:relative;background:#fff}
+.tree .q::after{content:"";position:absolute;right:-110px;top:50%;width:110px;border-top:3px solid var(--ink)}
+.tree .a{font-size:24px;line-height:1.55;padding:16px 28px;border-radius:24px;font-weight:600}
+.tree .head{font-family:Pixel;font-size:22px;opacity:.6}
+/* tech */
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:80px}
+.tech>div{border-top:4px solid currentColor;padding-top:24px}
+.tech b{font-family:Pixel;font-size:20px;opacity:.65;display:block;margin-bottom:8px}
+.tech h3{font-size:34px;font-weight:800;margin-bottom:14px}
+.tech p{font-size:22px;line-height:1.6;opacity:.9}
+.palette{display:flex;gap:22px;margin-top:22px}
+.sw{width:120px;text-align:center;font-family:Pixel;font-size:18px}
+.sw i{display:block;width:120px;height:120px;border-radius:999px;margin-bottom:12px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.ending{display:flex;align-items:center;justify-content:center;text-align:center}
+.ending h2{font-size:84px;line-height:1.35}
+.video{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;width:1200px;border:4px dashed rgba(255,255,255,.7);border-radius:26px;font-family:Pixel;font-size:34px;color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- 네모 양 -->
+  <symbol id="sheep" viewBox="0 0 120 110">
+    <rect x="30" y="70" width="14" height="34" rx="7" fill="#1f1f1f"/><rect x="70" y="70" width="14" height="34" rx="7" fill="#1f1f1f"/>
+    <rect x="6" y="18" width="98" height="64" rx="13" fill="#fbf8f2"/>
+    <ellipse cx="72" cy="26" rx="13" ry="5" fill="#1f1f1f" transform="rotate(18 72 26)"/><ellipse cx="108" cy="24" rx="13" ry="5" fill="#1f1f1f" transform="rotate(-14 108 24)"/>
+    <path d="M90 14 C104 14 101 44 93 52 Q90 55 87 52 C79 44 76 14 90 14Z" fill="#1f1f1f"/>
+    <circle cx="85" cy="25" r="5.5" fill="#fff"/><circle cx="96" cy="24" r="5.5" fill="#fff"/><circle cx="86" cy="26" r="2.6" fill="#1f1f1f"/><circle cx="97" cy="25" r="2.6" fill="#1f1f1f"/>
+  </symbol>
+  <symbol id="sheepcry" viewBox="0 0 120 110">
+    <rect x="30" y="70" width="14" height="34" rx="7" fill="#1f1f1f"/><rect x="70" y="70" width="14" height="34" rx="7" fill="#1f1f1f"/>
+    <rect x="6" y="18" width="98" height="64" rx="13" fill="#fbf8f2"/>
+    <ellipse cx="72" cy="26" rx="13" ry="5" fill="#1f1f1f" transform="rotate(18 72 26)"/><ellipse cx="108" cy="24" rx="13" ry="5" fill="#1f1f1f" transform="rotate(-14 108 24)"/>
+    <path d="M90 14 C104 14 101 44 93 52 Q90 55 87 52 C79 44 76 14 90 14Z" fill="#1f1f1f"/>
+    <circle cx="85" cy="25" r="5.5" fill="#fff"/><circle cx="96" cy="24" r="5.5" fill="#fff"/>
+    <path d="M82 27 q3 -4 6 0 M93 26 q3 -4 6 0" stroke="#1f1f1f" stroke-width="2" fill="none"/>
+    <ellipse cx="84" cy="36" rx="2" ry="3.4" fill="#9fd0f0"/><ellipse cx="98" cy="40" rx="2" ry="3.4" fill="#9fd0f0"/>
+  </symbol>
+  <symbol id="tomb" viewBox="0 0 80 100"><path d="M10 96 V40 a30 30 0 0 1 60 0 V96Z" fill="#c9c3b6"/><path d="M50 96 V30 a30 30 0 0 1 20 14 V96Z" fill="#a8a293"/><text x="38" y="66" text-anchor="middle" font-family="Pixel" font-size="15" fill="#5f5a50">RIP</text><circle cx="14" cy="92" r="6" fill="#e9a3a3"/><circle cx="24" cy="90" r="5" fill="#e9a3a3"/></symbol>
+  <symbol id="laptop" viewBox="0 0 160 110"><rect x="25" y="8" width="110" height="74" rx="6" class="st"/><path d="M8 96 H152 L140 84 H20Z" class="st"/></symbol>
+  <symbol id="moon" viewBox="0 0 100 100"><path d="M64 14 A38 38 0 1 0 86 66 A30 30 0 1 1 64 14Z" fill="currentColor"/></symbol>
+</svg>
+
+<nav id="top">
+  <a href="../">← 과제 모음</a>
+  <span>양 지키기 · Final Project Document</span>
+  <a href="../yang/" target="_blank" class="go">웹앱 열기 ↗</a>
+</nav>
+<main id="doc">
+
+<!-- 표지 -->
+<section class="board sky cover" id="b01">
+  <i class="cloud" style="left:-60px;top:640px;width:520px;height:160px"></i><i class="cloud" style="left:1380px;top:600px;width:640px;height:200px"></i><i class="cloud" style="left:1150px;top:540px;width:380px;height:260px"></i>
+  <i class="field"></i>
+  <div class="flock">
+    <svg class="ic" width="160" height="146"><use href="#sheep"/></svg><svg class="ic" width="130" height="119" style="transform:scaleX(-1)"><use href="#sheep"/></svg><svg class="ic" width="170" height="156"><use href="#sheep"/></svg><svg class="ic" width="120" height="110" style="transform:scaleX(-1)"><use href="#sheep"/></svg><svg class="ic" width="150" height="137"><use href="#sheep"/></svg>
+  </div>
+  <div style="position:relative;margin-top:-240px">
+    <p class="s">interactive design(2) · Final project Document</p>
+    <h1 class="t">양 지키기</h1>
+    <p class="who">네가 졸면, 내 양이 죽는다. — 유지예</p>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="board" id="b02">
+  <span class="tag">OVERVIEW</span>
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h2>졸면 친구의 양이 죽는,<br>야작하는 동기들을 위한 웹앱.</h2>
+      <p class="lead">마감 전날 밤, 각자의 방에서 밤을 새우는 동기 4명이 서로의 양을 하나씩 맡아 지킨다. 노트북 카메라와 마이크가 하품·졸음·꾸벅을 알아채면, 내가 맡은 친구의 양이 별이 되고 그 자리에 묘비가 선다. 박수 한 번, "쫀득" 세 번으로 서로를 깨운다.</p>
+    </div>
+    <div class="meta" style="margin-top:20px">
+      <div><b>PLATFORM</b><span>웹 · 노트북 4대 · 크롬</span></div>
+      <div><b>INTERACTION</b><span>얼굴 · 몸 · 박수 · 목소리</span></div>
+      <div><b>FOR</b><span>함께 야작하는 동기 4명</span></div>
+      <div><b>TECH</b><span>MediaPipe · Web Audio<br>Web Speech · PeerJS · Canvas 2D</span></div>
+      <div><b>WEB APP</b><span><a href="../yang/" target="_blank" style="color:inherit">jjae-jiye.github.io/Homework_template/yang ↗</a></span></div>
+    </div>
+  </div>
+  <img class="shot" src="img/02_farm.jpg" style="width:1180px;margin-top:70px" alt="양 지키기 목장 화면">
+</section>
+
+<!-- 01 BACKGROUND -->
+<section class="board cream" id="b03">
+  <span class="tag">01 BACKGROUND</span>
+  <h2>잠이 안 올 때 세는 양.</h2>
+  <p class="lead">"양 한 마리, 양 두 마리…" 잠들기 위해 세던 양. 잠과 가장 가까운 동물을, <b>잠들면 안 되는 이유</b>로 뒤집었다.</p>
+  <div class="row" style="margin-top:80px;align-items:center;gap:40px">
+    <div style="display:flex;gap:26px;align-items:flex-end">
+      <div style="text-align:center"><svg class="ic" width="150" height="137"><use href="#sheep"/></svg><p class="cap">한 마리</p></div>
+      <div style="text-align:center"><svg class="ic" width="150" height="137"><use href="#sheep"/></svg><p class="cap">두 마리</p></div>
+      <div style="text-align:center"><svg class="ic" width="150" height="137"><use href="#sheep"/></svg><p class="cap">세 마리… zZ</p></div>
+    </div>
+    <svg class="ic" width="120" height="60" viewBox="0 0 120 60"><path class="st" d="M6 30 H108 M88 10 L110 30 L88 50"/></svg>
+    <div style="background:var(--sky);color:#fff;border-radius:30px;padding:56px 64px;flex:1">
+      <p style="font-size:46px;font-weight:800;line-height:1.3;margin-bottom:34px">세던 양을, 지켜야 할 양으로.</p>
+      <div style="display:flex;gap:30px;align-items:flex-end">
+        <svg class="ic" width="140" height="128"><use href="#sheep"/></svg><svg class="ic" width="140" height="128"><use href="#sheepcry"/></svg><svg class="ic" width="90" height="112"><use href="#tomb"/></svg>
+        <p style="font-size:26px;line-height:1.6;margin-left:20px">졸면 양이 울고,<br>더 졸면 양이 별이 된다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CONTEXT -->
+<section class="board" id="b04">
+  <span class="tag">02 CONTEXT</span>
+  <h2>같은 마감, 다른 방.</h2>
+  <p class="lead">같은 과제를 하며 밤을 새우지만 각자의 방에 있다. 혼자 꾸벅 졸아도 아무도 모르고, 깨워 줄 사람도 없다. 졸음은 "나만 손해 보는 일"이 된다.</p>
+  <div style="display:flex;justify-content:space-between;margin-top:70px;padding:0 40px">
+    <svg class="ic" width="300" height="206"><use href="#laptop"/></svg><svg class="ic" width="300" height="206"><use href="#laptop"/></svg><svg class="ic" width="300" height="206"><use href="#laptop"/></svg><svg class="ic" width="300" height="206"><use href="#laptop"/></svg>
+  </div>
+  <div class="cols3">
+    <div><span class="pill d">누구</span><p class="big">함께 야작하는<br>디자인과 동기 4명</p></div>
+    <div><span class="pill s">언제</span><p class="big">마감 전날 새벽,<br>졸음이 몰려올 때</p></div>
+    <div><span class="pill g">어떻게</span><p class="big">포토샵 옆 작은 창에<br>밤새 켜 둔다</p></div>
+  </div>
+</section>
+
+<!-- 03 CONCEPT -->
+<section class="board grass" id="b05">
+  <span class="tag">03 CONCEPT</span>
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <div style="max-width:820px">
+      <h2>내 양은 내가 아니라,<br>친구가 지킨다.</h2>
+      <p class="lead">각자 양 10마리를 갖고 시작한다. 하지만 내 양을 지키는 건 옆 친구다. 내가 졸면 <b>내가 맡은 친구의 양</b>이 죽는다. 졸음이 "친구에게 미안한 일"이 되는 순간, 서로를 깨우기 시작한다.</p>
+    </div>
+    <div class="ring">
+      <svg class="ic" width="820" height="640" viewBox="0 0 820 640" style="position:absolute;inset:0;color:#fff">
+        <ellipse cx="410" cy="320" rx="270" ry="215" class="st" stroke-dasharray="4 22" style="stroke-width:6"/>
+        <path class="st" d="M560 128 l26 -6 -10 26 M676 360 l-2 28 -22 -16 M256 516 l-26 6 10 -26 M142 278 l2 -28 22 16"/>
+      </svg>
+      <div class="p" style="left:310px;top:0"><svg class="ic" width="200" height="183"><use href="#sheep"/></svg>지예</div>
+      <div class="p" style="left:620px;top:220px"><svg class="ic" width="200" height="183"><use href="#sheep"/></svg>건호</div>
+      <div class="p" style="left:310px;top:430px"><svg class="ic" width="200" height="183"><use href="#sheep"/></svg>세진</div>
+      <div class="p" style="left:0;top:220px"><svg class="ic" width="200" height="183"><use href="#sheep"/></svg>재형</div>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:20px">→ 화살표 방향으로 다음 사람의 양을 지킨다. 지예는 건호의 양을, 건호는 세진의 양을…</p>
+</section>
+
+<!-- 타이틀 + 영상 -->
+<section class="board night" id="b06" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+  <svg class="ic" width="120" height="120" style="color:var(--star);margin-bottom:20px"><use href="#moon"/></svg>
+  <p style="font-family:Stitch;font-size:170px;line-height:1;color:#fff">양 지키기</p>
+  <p class="lead" style="margin:26px auto 60px;max-width:1000px">혼자 졸다 무너지던 야작의 밤이,<br>친구의 양을 지키려고 서로 깨워 주는 밤이 된다.</p>
+  <!-- 실사용 영상: ① 이 폴더에 demo.mp4를 넣거나 ② 아래 YOUTUBE에 유튜브 주소를 넣으면 자동으로 보여요 -->
+  <video class="demo" id="demo" src="demo.mp4" controls playsinline preload="metadata"></video>
+  <iframe class="demo" id="yt" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <div class="video" id="novideo">▶ 실사용 영상 준비 중</div>
+  <a class="btnlink" href="../yang/" target="_blank">웹앱 열어 보기 ↗</a>
+</section>
+
+<!-- 04 USER FLOW -->
+<section class="board dusk" id="b07">
+  <span class="tag">04 USER FLOW</span>
+  <h2>모이고, 맞추고, 지키고, 아침.</h2>
+  <div class="flow">
+    <div class="c"><svg class="ic" width="200" height="140" viewBox="0 0 160 110" style="margin:0 auto;color:#fff"><use href="#laptop"/></svg><p class="n">STEP 01</p><p class="h">모이기</p><p class="d">같은 방 코드 4자리를 입력하면<br>한 목장에 모인다.</p></div>
+    <div class="c"><svg class="ic st" width="140" height="140" viewBox="0 0 100 100" style="margin:0 auto;color:#fff"><circle cx="50" cy="50" r="40" class="st"/><path class="st" d="M34 40 h6 M60 40 h6 M36 66 q14 10 28 0"/></svg><p class="n">STEP 02</p><p class="h">얼굴 맞추기</p><p class="d">평소 얼굴 → 하품 → 눈 감기 →<br>고개 떨구기를 한 번씩 따라 한다.</p></div>
+    <div class="c"><svg class="ic" width="160" height="146" style="margin:0 auto"><use href="#sheep"/></svg><p class="n">STEP 03</p><p class="h">지키기</p><p class="d">작업하는 내내 켜 둔다.<br>졸면 양이 울고, 별이 된다.</p></div>
+    <div class="c"><svg class="ic" width="140" height="140" viewBox="0 0 100 100" style="margin:0 auto;color:#fff"><circle cx="50" cy="22" r="10" class="st"/><path class="st" d="M50 34 V68 M50 68 L36 94 M50 68 L64 94 M50 44 L28 10 M50 44 L72 10"/></svg><p class="n">STEP 04</p><p class="h">아침</p><p class="d">누군가 기지개를 켜면 모두의 아침.<br>결과를 보고 커피 내기.</p></div>
+  </div>
+</section>
+
+<!-- 05 INTERACTION -->
+<section class="board sky" id="b08">
+  <span class="tag">05 INTERACTION</span>
+  <h2>몸이 곧 입력이다.</h2>
+  <p class="lead">마우스·키보드는 보조. 카메라 영상은 어디에도 보내지 않고, "졸고 있다/깨어 있다"만 친구에게 전한다.</p>
+  <div class="inputs">
+    <div class="inp"><span class="pill d">졸게 만드는 몸</span><p class="h">🥱 하품</p><p class="how">입을 크게 벌리고 눈이 감긴 채 1.5초</p><p class="d">1번째엔 양들이 놀라 메에 울고,<br>2번째엔 친구 양 한 마리가 별이 된다.</p></div>
+    <div class="inp"><span class="pill d">졸게 만드는 몸</span><p class="h">😪 졸음</p><p class="how">고개는 그대로, 눈을 5초 감음</p><p class="d">감고 있을수록 하늘이 노을 → 밤.<br>15초가 넘으면 양들이 난리가 난다.</p></div>
+    <div class="inp"><span class="pill d">졸게 만드는 몸</span><p class="h">💤 꾸벅</p><p class="how">고개를 푹 떨군 채 5초<br>(얼굴 각도 + 어깨와 코의 거리)</p><p class="d">얼굴이 화면에서 사라져도<br>계속 숙인 것으로 본다.</p></div>
+    <div class="inp"><span class="pill g">깨우는 몸</span><p class="h">👏 박수</p><p class="how">양손이 보이고 + 짧고 날카로운 "짝"</p><p class="d">양 떼가 몰려와 메에에!<br>조는 친구 화면에도 양 떼가 달려간다.</p></div>
+    <div class="inp"><span class="pill g">깨우는 몸</span><p class="h">🗣 "쫀득" ×3</p><p class="how">8초 안에 "쫀득"을 세 번 (음성 인식)</p><p class="d">모두의 잠이 한꺼번에 깨고<br>양들이 펄쩍 뛴다.</p></div>
+    <div class="inp"><span class="pill y">끝내는 몸</span><p class="h">🙆 기지개</p><p class="how">양팔을 머리 위로 1.2초 (몸 인식)</p><p class="d">모두에게 아침이 온다.<br>아침 화면에서 한 번 더 켜면 결과.</p></div>
+  </div>
+</section>
+
+<!-- STEP 졸음 단계 -->
+<section class="board" id="b09">
+  <span class="tag">STEP 03 지키기</span>
+  <h2>졸수록, 목장에 밤이 온다.</h2>
+  <p class="lead">눈을 감고 있는 시간에 따라 목장의 하늘과 양들이 달라진다. 화면을 보지 않아도 소리로 알 수 있도록 단계마다 울음소리가 커진다.</p>
+  <div class="row" style="margin-top:60px;gap:30px">
+    <div style="flex:1"><img class="shot" src="img/02_farm.jpg" alt=""><p class="cap">01 깨어 있음 · 양들이 풀을 뜯는다</p></div>
+    <div style="flex:1"><img class="shot" src="img/03_dusk_crying.jpg" alt=""><p class="cap">02 5초 · 노을이 지고 양들이 운다</p></div>
+    <div style="flex:1"><img class="shot" src="img/04_alarm.jpg" alt=""><p class="cap">03 15초 · 양들이 미친 듯이 뛰며 운다</p></div>
+  </div>
+</section>
+
+<!-- STEP 양이 죽으면 -->
+<section class="board night" id="b10">
+  <span class="tag">STEP 03 지키기</span>
+  <div class="row" style="gap:70px;align-items:center">
+    <div style="flex:1">
+      <h2>친구의 양이<br>별이 된다.</h2>
+      <p class="lead">같은 걸 두 번 하면 양 한 마리가 하늘로 올라가 별이 되고, 그 자리에 묘비가 선다. 친구가 이름을 붙여 둔 양부터 죽고, 묘비에는 그 이름이 남는다. 슬픈 트롬본 소리가 모두의 화면에 울린다.</p>
+      <div style="display:flex;gap:30px;align-items:flex-end;margin-top:50px"><svg class="ic" width="130" height="119"><use href="#sheepcry"/></svg><svg class="ic" width="70" height="70" viewBox="0 0 100 100" style="color:var(--star)"><path d="M50 4 Q56 44 96 50 Q56 56 50 96 Q44 56 4 50 Q44 44 50 4Z" fill="currentColor"/></svg><svg class="ic" width="90" height="112"><use href="#tomb"/></svg></div>
+    </div>
+    <div style="flex:1.25"><img class="shot" src="img/05_tombs.jpg" alt=""><p class="cap">지키던 양 10 → 7, 아래에 묘비 세 개</p></div>
+  </div>
+</section>
+
+<!-- STEP 깨우기 -->
+<section class="board grass" id="b11">
+  <span class="tag">STEP 03 깨우기</span>
+  <div class="row" style="gap:70px;align-items:center">
+    <div style="flex:1.25"><img class="shot" src="img/06_clap_stampede.jpg" alt=""><p class="cap">박수를 치면 양 떼가 화면을 가로질러 달려온다</p></div>
+    <div style="flex:1">
+      <h2>짝! 양 떼가<br>몰려온다.</h2>
+      <p class="lead">조는 친구가 보이면 박수를 친다. 내 화면에도, 조는 친구의 화면에도 양 떼가 "메에에!!" 하며 몰려와 잠을 깨운다. 너무 졸리면 "쫀득, 쫀득, 쫀득!"을 외쳐 모두를 한꺼번에 깨운다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 놀기 -->
+<section class="board cream" id="b12">
+  <span class="tag">STEP 03 놀기</span>
+  <h2>잠깐, 양이랑 놀자.</h2>
+  <p class="lead">졸음을 깨는 작은 장난. 손을 움직이는 동안 잠이 달아난다.</p>
+  <div class="row" style="margin-top:56px;gap:60px">
+    <div style="flex:1.3"><img class="shot" src="img/09_mochi.jpg" alt=""><p class="cap">양을 한 번 누르면 크게, 트랙패드 두 손가락으로 쭈욱~</p></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:40px;padding-top:10px">
+      <div><span class="pill s">쭈욱</span><p class="small" style="margin-top:14px;opacity:1;font-size:26px">찹쌀떡처럼 양 끝은 통통하게 남고 가운데만 엿가락처럼 늘어난다. 놓으면 띠용~ 출렁이며 돌아온다.</p></div>
+      <div><span class="pill g">옮기기</span><p class="small" style="margin-top:14px;opacity:1;font-size:26px">양을 집어 들면 다리를 버둥대며 "메에?!" 하고, 내려놓으면 통통 튄다.</p></div>
+      <div><span class="pill d">이름 짓기</span><p class="small" style="margin-top:14px;opacity:1;font-size:26px">내 양을 두 번 누르면 이름을 지어 줄 수 있다. 이름이 생기면 지키는 친구의 죄책감도 커진다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 아침 -->
+<section class="board dusk" id="b13">
+  <span class="tag">STEP 04 아침</span>
+  <div class="row" style="gap:70px;align-items:center">
+    <div style="flex:1">
+      <h2>기지개를 켜면,<br>모두의 아침.</h2>
+      <p class="lead">누군가 과제를 끝내고 기지개를 켜거나 마감 시간이 되면 모두에게 아침이 온다. 아침 화면에서 기지개를 한 번 더 켜면 오늘 밤의 기록이 나온다. 맡은 양을 가장 덜 지킨 사람이 가장 많이 지킨 사람에게 커피를 산다.</p>
+    </div>
+    <div style="flex:1.2"><img class="shot" src="img/08_result.jpg" alt=""><p class="cap">오늘 밤의 기록 · 희생시킨 양, 하품·졸음·꾸벅 횟수, 묘비, 커피 내기</p></div>
+  </div>
+</section>
+
+<!-- VISUAL -->
+<section class="board" id="b14">
+  <span class="tag">VISUAL</span>
+  <h2>몽글몽글한 목장, 네모난 양.</h2>
+  <p class="lead">밤새 켜 두는 화면이라 눈이 편한 낮은 채도로 그렸다. 모든 그림은 코드로 그렸고, 졸음 단계에 따라 낮 → 노을 → 밤으로 색이 섞인다.</p>
+  <div class="row" style="margin-top:60px;gap:120px">
+    <div>
+      <p class="tag" style="margin-bottom:6px">DAY</p>
+      <div class="palette"><div class="sw"><i style="background:#5a82c2"></i>#5A82C2</div><div class="sw"><i style="background:#e6e0d6"></i>#E6E0D6</div><div class="sw"><i style="background:#5e8857"></i>#5E8857</div></div>
+      <p class="tag" style="margin:40px 0 6px">DUSK</p>
+      <div class="palette"><div class="sw"><i style="background:#cf6f5c"></i>#CF6F5C</div><div class="sw"><i style="background:#f3b985"></i>#F3B985</div><div class="sw"><i style="background:#6d7849"></i>#6D7849</div></div>
+      <p class="tag" style="margin:40px 0 6px">NIGHT</p>
+      <div class="palette"><div class="sw"><i style="background:#151b3c"></i>#151B3C</div><div class="sw"><i style="background:#4d5684"></i>#4D5684</div><div class="sw"><i style="background:#25392c"></i>#25392C</div></div>
+    </div>
+    <div style="flex:1">
+      <p class="tag" style="margin-bottom:20px">TYPE</p>
+      <p style="font-family:Stitch;font-size:110px;line-height:1">양 지키기</p><p class="cap" style="margin-bottom:40px">Croxxie Stitch — 제목</p>
+      <p style="font-family:Pixel;font-size:56px;line-height:1.2">메에에!! 일어나!!</p><p class="cap" style="margin-bottom:50px">Croxxie Pixel — 화면 글자, 양 말풍선</p>
+      <div style="display:flex;gap:40px;align-items:flex-end"><svg class="ic" width="170" height="156"><use href="#sheep"/></svg><svg class="ic" width="170" height="156"><use href="#sheepcry"/></svg><svg class="ic" width="100" height="125"><use href="#tomb"/></svg></div>
+      <p class="cap">평소 · 울 때 · 별이 된 뒤</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 FEEDBACK -->
+<section class="board cream" id="b15">
+  <span class="tag">06 FEEDBACK &amp; DEVELOP</span>
+  <h2>동료 피드백 이후 —</h2>
+  <div class="tree">
+    <p class="head">받은 피드백</p><p class="head">이렇게 바꿨다</p>
+    <p class="q">포토샵 등 다른 앱을 켜도 인식되게</p><p class="a" style="background:var(--sky);color:#fff">창이 가려져도 인식이 멈추지 않게 별도 타이머로 돌리고, 화면이 안 보일 때 졸면 탭 제목이 "🐑 메에에!! 일어나!!"로 깜빡인다</p>
+    <p class="q">"쫀득" 삼창으로 잠 깨기</p><p class="a" style="background:var(--grass);color:#fff">음성 인식으로 8초 안에 "쫀득" 세 번 → 모두의 잠이 깨고 양들이 펄쩍</p>
+    <p class="q">양 옮기기 (버둥대기)</p><p class="a" style="background:var(--star)">집어 들면 다리를 버둥대며 "메에?!", 내려놓으면 통통</p>
+    <p class="q">&lt;○○의 목장&gt; 닉네임이 화면에</p><p class="a" style="background:var(--dusk);color:#fff">나무 팻말에 목장 주인 이름을 새기고, 팻말을 누르면 규칙이 뜬다</p>
+    <p class="q">양 이름 커스텀</p><p class="a" style="background:var(--sky);color:#fff">두 번 눌러 이름 짓기 → 이름 붙인 양부터 죽고 묘비에 이름이 남는다</p>
+    <p class="q">팀원끼리 목장 상황 보기</p><p class="a" style="background:var(--grass);color:#fff">오른쪽 위에 4명의 작은 목장 창 → 누가 조는지, 몇 마리 남았는지 실시간으로</p>
+    <p class="q">미니게임 (잠 깨기용)</p><p class="a" style="background:var(--star)">말랑 양 — 트랙패드로 쭈욱 늘리고 놓으면 띠용</p>
+  </div>
+</section>
+
+<!-- 07 TEST -->
+<section class="board" id="b16">
+  <span class="tag">07 TEST &amp; DEVELOP</span>
+  <h2>직접 켜 두고 밤을 새워 보니 —</h2>
+  <div class="tree">
+    <p class="head">관찰한 문제</p><p class="head">고친 것</p>
+    <p class="q">말소리·키보드 소리에도<br>양 떼가 몰려왔다</p><p class="a" style="background:var(--grass);color:#fff">"짝"의 소리 모양(갑자기 커지고, 밝고, 0.06초 안에 사라짐)만 골라내고, 양손이 카메라에 보일 때만 박수로 인정</p>
+    <p class="q">고개를 숙이면 얼굴이 사라져<br>꾸벅이 안 잡혔다</p><p class="a" style="background:var(--sky);color:#fff">숙이다 얼굴이 사라지면 계속 숙인 것으로 보고, 어깨와 코의 거리로도 함께 확인</p>
+    <p class="q">3번에 1마리라<br>변화가 너무 늦게 보였다</p><p class="a" style="background:var(--dusk);color:#fff">각각 1번째는 경고(양들이 메에), 2번째에 양이 죽도록</p>
+    <p class="q">양 울음이 기계음 같았다</p><p class="a" style="background:var(--star)">높은 목소리에 "에-에-에" 떨림을 넣은 어린 양 소리로</p>
+    <p class="q">정보 카드가 많아 답답했다</p><p class="a" style="background:var(--sky);color:#fff">지키는 양 수 카드만 남기고 나머지는 배경 위에 글자만</p>
+    <p class="q">아침이 마감에만 와서<br>결과를 보기 어려웠다</p><p class="a" style="background:var(--grass);color:#fff">"☀ 아침 만들기" 버튼 + 아침에 기지개를 켜야 결과, 커피 내기 문구</p>
+  </div>
+</section>
+
+<!-- 08 TECHNOLOGY -->
+<section class="board night" id="b17">
+  <span class="tag">08 TECHNOLOGY</span>
+  <h2>영상은 보내지 않는다,<br>"졸고 있다"만 보낸다.</h2>
+  <div class="tech">
+    <div><b>MediaPipe · Face</b><h3>얼굴</h3><p>입 벌림·눈 감김·고개 각도로 하품, 졸음, 꾸벅을 읽는다. 시작 전 4단계 맞춤 설정으로 사람마다 기준을 따로 잡는다.</p></div>
+    <div><b>MediaPipe · Pose</b><h3>몸</h3><p>손목 두 개로 박수 자세를, 어깨와 코의 거리로 꾸벅을, 팔꿈치 높이로 기지개를 읽는다.</p></div>
+    <div><b>Web Audio · Web Speech</b><h3>소리</h3><p>마이크를 0.005초 단위로 보며 "짝"만 골라낸다. "쫀득"은 음성 인식으로. 양 울음은 모두 코드로 합성했다.</p></div>
+    <div><b>PeerJS · Worker</b><h3>연결</h3><p>방 코드로 4명의 브라우저를 직접 잇는다. 다른 앱을 켜 둬도 인식이 멈추지 않도록 별도 타이머로 돌린다.</p></div>
+  </div>
+</section>
+
+<!-- 끝 -->
+<section class="board sky ending" id="b18">
+  <i class="field" style="height:220px"></i>
+  <div class="flock" style="bottom:40px"><svg class="ic" width="130" height="119"><use href="#sheep"/></svg><svg class="ic" width="150" height="137" style="transform:scaleX(-1)"><use href="#sheep"/></svg><svg class="ic" width="120" height="110"><use href="#sheep"/></svg></div>
+  <h2 style="position:relative;margin-top:-160px">혼자 졸다 무너지던 야작의 밤을,<br>서로를 깨워 주는 밤으로.</h2>
+</section>
+
+</main>
+<script>
+// 실사용 영상
+const YOUTUBE = "";   // 예: "https://youtu.be/XXXXXXXXXXX"
+(function(){
+  const v=document.getElementById('demo'), yt=document.getElementById('yt'), no=document.getElementById('novideo');
+  const id=(YOUTUBE.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];
+  if(id){ yt.src='https://www.youtube.com/embed/'+id; yt.style.display='block'; no.style.display='none'; v.remove(); return; }
+  v.addEventListener('loadedmetadata',()=>{ v.style.display='block'; no.style.display='none'; fit(); });
+  v.addEventListener('error',()=>v.remove());
+})();
+// 화면 폭에 맞춰 1920px 보드를 줄여서 보여 줘요 (인쇄·캡처 땐 원래 크기)
+function fit(){ const d=document.getElementById('doc'), k=Math.min(1,innerWidth/1920);
+  if(matchMedia('print').matches||location.hash==='#full'){ d.style.transform=''; document.body.style.height=''; return; }
+  d.style.transform=`scale(${k})`; d.style.marginTop='0'; document.body.style.paddingTop='0'; document.body.style.height=(d.offsetHeight*k)+'px'; d.style.margin=k<1?'0':'0 auto'; }
+addEventListener('resize',fit); addEventListener('load',fit); fit();
+</script>
+</body>
+</html>
