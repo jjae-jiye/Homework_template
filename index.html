@@ -101,6 +101,7 @@ footer a:hover{text-decoration:underline}
   <a class="logo" href="#top">JIYE RYU</a>
   <nav>
     <a href="#work">WORK <span id="work-count"></span></a>
+    <a href="#p-yang-archive">DOCUMENT ↘</a>
     <a href="#about">ABOUT ↘</a>
   </nav>
 </header>
@@ -156,6 +157,8 @@ footer a:hover{text-decoration:underline}
 const PROJECTS = [
   { folder:'yang', title:'양 지키기', cat:'Final Project', wide:true, doc:'yang-archive',
     desc:'야작하는 동기 4명이 서로의 양을 맡아 지키는 웹캠·소리 기반 웹앱. 하품하고, 졸고, 꾸벅이면 내가 맡은 친구의 양이 별이 된다. 박수와 "쫀득" 세 번으로 서로를 깨우고, 기지개를 켜면 모두의 아침이 온다.' },
+  { folder:'yang-archive', title:'양 지키기 — Documentation', cat:'Final Project · Document', wide:true, label:'Documentation 보기',
+    desc:'양 지키기의 컨셉·대상·맥락, 작동 방법, 피드백 이후 바뀐 점, 기술, 실사용 영상을 정리한 문서.' },
   { folder:'midterm', title:'손자국', cat:'Midterm', desc:'터치 인터랙션으로 남기는 메모장 웹앱.' },
   { folder:'5w', title:'Bubblegum', cat:'Week 5', desc:'Bubblegum — Delete, Delete, Delete.' },
   { folder:'4w', title:'Dynamic Balance', cat:'Week 4', desc:'물리 엔진으로 움직이는 균형 실험.' },
@@ -164,7 +167,7 @@ const PROJECTS = [
 
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0'), N=PROJECTS.length;
 $('#work-count').textContent=`(${pad(N)})`; $('#range').textContent=`01—${pad(N)}`;
-$('#mosaic').innerHTML=PROJECTS.map((p,i)=>`<div data-open="${i}" title="${p.title}" style="background-image:url('covers/${p.folder}.jpg')"></div>`).join('')+(PROJECTS[0].doc?`<div data-doc="0" title="Documentation" style="background-image:url('covers/${PROJECTS[0].doc}.jpg')"></div>`:'')+'<div class="empty"></div>'.repeat(Math.max(0,6-PROJECTS.length-1));
+$('#mosaic').innerHTML=PROJECTS.map((p,i)=>`<div data-open="${i}" title="${p.title}" style="background-image:url('covers/${p.folder}.jpg')"></div>`).join('')+(false?`<div data-doc="0" title="Documentation" style="background-image:url('covers/${PROJECTS[0].doc}.jpg')"></div>`:'')+'<div class="empty"></div>'.repeat(Math.max(0,6-PROJECTS.length));
 $('#index').innerHTML=PROJECTS.map((p,i)=>`<a href="#p-${p.folder}"><span>${pad(i+1)}</span>${p.title}</a>`).join('');
 $('#cards').innerHTML=PROJECTS.map((p,i)=>`
   <article class="card reveal ${p.wide?'wide':''}" id="p-${p.folder}">
@@ -172,7 +175,7 @@ $('#cards').innerHTML=PROJECTS.map((p,i)=>`
     <div class="card-head"><span class="num">${pad(i+1)}</span><h3>${p.title}</h3><span class="cat">${p.cat}</span></div>
     <p>${p.desc}</p>
     <div class="actions">
-      <button class="main" data-open="${i}">웹앱 열기</button>
+      <button class="main" data-open="${i}">${p.label||'웹앱 열기'}</button>
       ${p.doc?`<button data-doc="${i}">Documentation</button>`:''}
       <a href="${p.folder}/" target="_blank" rel="noopener">새 창 ↗</a>
     </div>
